@@ -25,7 +25,7 @@ SECRET_KEY = 'django-insecure-raekci@8x^+=t)tgtlac$5c7j858no4q46kw)=t^p2+ve&c71-
 # SECURITY WARNING: don't run with debug turned on in production!
 DEBUG = True
 
-ALLOWED_HOSTS = []
+ALLOWED_HOSTS = [".onrender.com", "127.0.0.1", "localhost"]
 
 
 # Application definition
@@ -51,6 +51,9 @@ MIDDLEWARE = [
     'django.contrib.auth.middleware.AuthenticationMiddleware',
     'django.contrib.messages.middleware.MessageMiddleware',
     'django.middleware.clickjacking.XFrameOptionsMiddleware',
+     'corsheaders.middleware.CorsMiddleware',
+    'django.middleware.security.SecurityMiddleware',
+      'whitenoise.middleware.WhiteNoiseMiddleware',
     
 ]
 CORS_ALLOW_ALL_ORIGINS = True
@@ -127,7 +130,7 @@ STATIC_URL = 'static/'
 # https://docs.djangoproject.com/en/6.1/topics/email/#topic-email-configuration
 
 MAILERS = {
-    'default': {
+    'default': {   
         'BACKEND': 'django.core.mail.backends.console.EmailBackend',
     },
 }
