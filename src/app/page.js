@@ -3,7 +3,7 @@
 import { useState, useEffect } from "react";
 import axios from "axios";
 
-const API = "http://127.0.0.1:8000/api/tasks/";
+const API = "http://task-manager-e7y1.onrender.com/api/tasks/";
 
 export default function Home() {
   const [tasks, setTasks] = useState([]);
